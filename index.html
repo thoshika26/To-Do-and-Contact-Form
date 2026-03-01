@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productivity Hub Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="floating-shapes">
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<section class="home">
+    <h1>Productivity Hub Pro</h1>
+    <p>Your Smart Daily Planner & Professional Contact Portal</p>
+
+    <div class="home-cards">
+        <div class="feature-card">
+            <h2>Advanced Task Manager</h2>
+            <p>Priority, due dates, editing, filtering & analytics.</p>
+            <button onclick="scrollToSection('todo')">Launch Dashboard</button>
+        </div>
+
+        <div class="feature-card">
+            <h2>Business Contact Portal</h2>
+            <p>Professional validation & structured message capture.</p>
+            <button onclick="scrollToSection('contact')">Contact Us</button>
+        </div>
+    </div>
+</section>
+
+<section id="todo" class="dashboard">
+
+<div class="sidebar">
+    <h2>Analytics</h2>
+
+    <div class="summary-card">
+        <h3>Total</h3>
+        <p id="totalTasks">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Pending</h3>
+        <p id="pendingTasks">0</p>
+    </div>
+
+    <div class="progress-container">
+        <div id="progressBar"></div>
+    </div>
+
+    <div class="filters">
+        <button onclick="filterTasks('all')">All</button>
+        <button onclick="filterTasks('active')">Active</button>
+        <button onclick="filterTasks('completed')">Completed</button>
+    </div>
+</div>
+
+<div class="main-panel">
+    <h2>Task Manager</h2>
+
+    <div class="task-input-area">
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <select id="priority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <input type="date" id="dueDate">
+
+        <select id="categorySelect">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Health">Health</option>
+            <option value="Custom">+ Add Custom</option>
+        </select>
+
+        <input type="text" id="customCategory" placeholder="Custom category" style="display:none;">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <input type="text" id="searchInput" placeholder="Search tasks..." onkeyup="searchTasks()">
+    <ul id="taskList"></ul>
+</div>
+
+<div class="calendar-panel">
+    <h2>Calendar</h2>
+    <div class="calendar-header">
+        <button onclick="changeMonth(-1)">◀</button>
+        <h3 id="monthYear"></h3>
+        <button onclick="changeMonth(1)">▶</button>
+    </div>
+    <div id="calendarGrid" class="calendar-grid"></div>
+</div>
+
+</section>
+
+<section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm" class="contact-card">
+        <input type="text" id="name" placeholder="Full Name">
+        <small class="error" id="nameError"></small>
+
+        <input type="email" id="email" placeholder="Email Address">
+        <small class="error" id="emailError"></small>
+
+        <textarea id="message" placeholder="Your Message"></textarea>
+        <small class="error" id="messageError"></small>
+
+        <button type="submit">Send Message</button>
+        <p id="formSuccess" class="success"></p>
+    </form>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
